@@ -1,0 +1,33 @@
+
+{% extends 'myapp/admin_base.html' %}
+{% load static %}
+{% block background %}{% endblock %}
+{% block body %}
+
+<center>
+
+    <h2><font color="#366092">Picture Pool Add</font></h2>
+	<div class="container">
+        <div class="row">
+            <div class="col"></div>
+            <div class="col">
+    <form name="frm" role="form" action="{% url 'admin_dam_pic_history_add' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+			<label for="document">Picture</label>
+	        <input class="form-control" type="file" name="document" id="document">
+	    </div>
+	    <input type="hidden" calss="form-control" name="dam_id" value="{{dam_id}}">
+	    <button type="submit"
+        class="btn btn-info" id="bt" name="bt">Add</button>
+        <button type="reset"
+        class="btn btn-info" id="rt" name="rt">Reset</button>
+        <br>
+		{{msg}}
+    </form>
+			</div>
+				 <div class="col"></div>
+		</div>
+	</div>
+</center>
+{% endblock %}

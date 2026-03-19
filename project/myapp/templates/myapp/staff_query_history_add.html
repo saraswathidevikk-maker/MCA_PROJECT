@@ -1,0 +1,92 @@
+{% extends 'myapp/staff_base.html' %}
+{% load static %}
+{% block title %}New Query Add{% endblock %}
+{% block body %}
+<center>
+    <h2>New Query Add</h2>
+	<div class="container">
+		{% if msg %}
+		<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  			<strong>{{msg}}..!</strong>
+  			<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    			<span aria-hidden="true">&times;</span>
+  			</button>
+		</div>
+		{% endif %}
+	
+    <form role="form" name="frm" action="{% url 'staff_query_history_add' %}" method="post">
+        {% csrf_token %}
+		
+				<!-- 18.745401188473625,21.81383683100143,38.24995777474926,41.907228418608696,18.451041854198742,0.8472365776964198,Drainage,3,2.613691702557488 -->
+
+		<div class ="container">
+			<div class="form-group">
+				<label >Dams</label>
+				<select class="form-control" id="dam_id" name="dam_id">
+					{% for  dm in dam_list %}
+					<option value={{dm.id}}>{{dm.dam_name}} ({{dm.location}})</option>
+					{% endfor %}
+				</select>
+
+			</div>
+		
+			<div class="row">
+				<div class="col">
+					<div class="form-group">
+						<label >Unit_Weight</label>
+	        	<input type="text"  class="form-control" id="Unit_Weight" name="Unit_Weight" placeholder="Enter Unit_Weight" required>18.745401188473625
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group">
+						<label >Cohesion</label>
+						<input type="text"  class="form-control" id="Cohesion" name="Cohesion" placeholder="Enter Cohesion" required>21.81383683100143
+				
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group">
+						<label >Internal_Friction_Angle</label>
+	        	<input type="text"  class="form-control" id="Internal_Friction_Angle" name="Internal_Friction_Angle" placeholder="Enter Internal_Friction_Angle">38.24995777474926
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group">
+						<label >Slope_Angle</label>
+	        	<input type="text"  class="form-control" id="Slope_Angle" name="Slope_Angle" placeholder="Enter Slope_Angle">41.907228418608696
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				
+				<div class="col">
+					<div class="form-group">
+						<label >Slope_Height</label>
+	        	<input type="text"  class="form-control" id="Slope_Height" name="Slope_Height" placeholder="Enter Slope_Height">18.451041854198742
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group">
+						<label >Pore_Water_Pressure_Ratio</label>
+	        	<input type="text"  class="form-control" id="Pore_Water_Pressure_Ratio" name="Pore_Water_Pressure_Ratio" placeholder="Enter Pore_Water_Pressure_Ratio">0.8472365776964198
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group">
+						<label >Reinforcement_Numeric</label>
+								<input type="text"  class="form-control" id="Reinforcement_Numeric" name="Reinforcement_Numeric" placeholder="Enter Reinforcement_Numeric">3
+					</div>
+					</div>
+					
+			</div>
+			
+		
+	</div>
+		<button type="submit" class="btn btn-info" id="bt" name="bt">Add</button>
+        <button type="reset" class="btn btn-info" id="rt" name="rt">Reset</button>
+	    </table>
+    </form>
+	{{msg}}
+	</div>
+</center>
+{% endblock %}

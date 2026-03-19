@@ -1,0 +1,4 @@
+django==4
+scikit-learn
+pandas
+numpy

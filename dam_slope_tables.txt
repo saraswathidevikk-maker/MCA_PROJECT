@@ -1,0 +1,11 @@
+Tables
+--------------
+
+1. user_login - id, uname, passwd, u_type
+2. dam_master - id, dam_name, location, description, dt, status
+3. category_settings - id, category_name
+4. pic_pool - id, category_id, pic_path
+5. dam_pic_history - id, dam_id, pic_path, category_result, dt, tm, status
+6. staff_details - id, user_id, fname, lname, designation, gender, email, contact, status
+7. feedback_ id, user_id, msg, dt, tm, status
+8. staff_query - id, user_id, Unit_Weight,Cohesion,Internal_Friction_Angle ,Slope_Angle,Slope_Height ,Pore_Water_Pressure_Ratio,Reinforcement_Numeric,Factor_of_Safety, dt, tm

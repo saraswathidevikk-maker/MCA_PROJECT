@@ -1,0 +1,12 @@
+{% extends 'myapp/staff_base.html' %}
+{% load static %}
+{% block title %}Hello Staff{% endblock %}
+{% block background %}background="{% static './myapp/images/dam.jpg' %}"{% endblock %}
+
+{% block body %}
+<center>
+        <h2><font color="#000000">Welcome {{ uname}}</font></h2>
+         <!-- <img src="{% static './myapp/images/news.jpg' %}" width="600" height="400"> -->
+
+</center>
+{% endblock %}

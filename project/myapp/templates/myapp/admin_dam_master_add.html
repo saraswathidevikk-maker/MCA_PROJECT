@@ -1,0 +1,31 @@
+{% extends 'myapp/admin_base.html' %}
+{% load static %}
+{% block title %}Dam Add{% endblock %}
+{% block body %}
+<center>
+    <h1>Dam Add</h1>
+     <div class="container">
+         <form role="form" name="frm" action="{% url 'admin_dam_master_add'%}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="dam_name">Name :</label>
+            <input class="form-control" type="text" name="dam_name" id="dam_name" value="" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description :</label>
+            <textarea class="form-control"  name="description" id="description" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="location">Location :</label>
+            <input class="form-control" type="text" name="location" id="location" value="">
+        </div>
+        
+        <button type="submit"
+        class="btn btn-info" id="bt" name="bt">Add</button>
+        <button type="reset"
+        class="btn btn-info" id="rt" name="rt">Clear</button>
+    </form>
+     </div>
+    <h3>{{msg}}</h3>
+</center>
+{% endblock %}
